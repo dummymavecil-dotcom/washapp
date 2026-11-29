@@ -1,0 +1,1061 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WashApp Wireframes</title>
+<style>
+:root{
+  --acc:#1f6feb; --acc-t:#e5eefc;
+  --ink:#1d1d1f; --g1:#3a3a3c; --g2:#6e6e73; --g3:#a1a1a6; --g4:#d2d2d7; --g5:#ececee; --g6:#f6f6f7;
+  --bg:#e7e7ea; --z:.7; --pz:1;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+
+/* ---------- top toolbar ---------- */
+.top{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--g4);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:10px 16px}
+.brand{font-size:15px}
+.brand small{color:var(--g2);margin-left:6px}
+.top .seg{width:auto}
+.top .seg button{padding:0 14px}
+.zoom{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--g2)}
+.flows{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--g2)}
+.flows button{border:1.5px solid var(--g3);background:#fff;border-radius:8px;height:30px;min-width:30px;font-weight:700;cursor:pointer}
+.flows button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+body.proto .zoom{display:none}
+
+.flowbar{position:sticky;top:53px;z-index:49;background:var(--g6);border-bottom:1px solid var(--g4);padding:8px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px}
+.flowbar .tbtn{border:1.5px solid var(--g3);background:#fff;border-radius:8px;height:30px;padding:0 10px;cursor:pointer;font-weight:600}
+.flowbar select{height:30px;border-radius:8px;border:1.5px solid var(--g3);background:#fff;font:inherit;padding:0 6px}
+.stps{display:flex;flex-wrap:wrap;gap:4px}
+.stp{border:1.5px solid var(--g4);background:#fff;border-radius:14px;height:26px;padding:0 9px;font-size:12px;cursor:pointer;color:var(--g2)}
+.stp.done{color:var(--g1);border-color:var(--g3)}
+.stp.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.fhint{flex-basis:100%;font-size:14px;color:var(--ink)}
+.fhint b{color:var(--acc)}
+
+/* ---------- cover / site map ---------- */
+.cover{padding:28px 24px 8px;max-width:1500px;margin:0 auto}
+.cover h1{font-size:30px;margin:0 0 6px}
+.cover p.lead{margin:0 0 16px;color:var(--g1);max-width:820px;line-height:1.5}
+.legend{display:flex;flex-wrap:wrap;gap:18px 28px;margin:0 0 14px;font-size:13px;color:var(--g1);align-items:flex-start}
+.legend .grp{display:flex;flex-direction:column;gap:6px}
+.legend .grp > b{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--g2)}
+.legend .items{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.lg svg{flex:none}
+.flowlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin:0 0 18px}
+.flowlist button{display:flex;gap:10px;align-items:center;text-align:left;border:1.5px solid var(--g4);background:#fff;border-radius:12px;padding:10px 12px;cursor:pointer;font-size:13px}
+.flowlist button b{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--acc);color:#fff}
+.flowlist button span small{display:block;color:var(--g2);margin-top:2px}
+
+.mapwrap{overflow-x:auto;background:#fff;border:1px solid var(--g4);border-radius:18px}
+.map{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(5,200px);column-gap:84px;padding:70px 44px 90px;width:max-content;align-items:start}
+.lane{display:flex;flex-direction:column;gap:14px;position:relative}
+.lane::before{content:"";position:absolute;inset:-14px -16px;border-radius:16px;background:var(--g6);z-index:0}
+.lane h3{position:relative;z-index:2;margin:0;height:30px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--g2);line-height:1.25}
+.node{position:relative;z-index:2;height:44px;display:flex;align-items:center;gap:8px;padding:0 10px;background:#fff;border:1.5px solid var(--g1);border-radius:10px;font-size:12.5px;cursor:pointer;line-height:1.15}
+.node:hover{background:var(--g6)}
+.node b{flex:none;font-size:11px;background:var(--ink);color:#fff;border-radius:5px;padding:2px 5px}
+.node.web{border-top-width:6px}
+.node.cust{border-radius:22px}
+.node.sms{border:2px solid var(--acc);color:var(--acc);font-weight:600}
+.node.sms b{background:var(--acc)}
+.sp{height:44px}
+#mapsvg{position:absolute;left:0;top:0;z-index:1;pointer-events:none;overflow:visible}
+#mapsvg path{fill:none;stroke-width:1.6}
+#mapsvg path.nav{stroke:var(--g2)}
+#mapsvg path.sms{stroke:var(--acc);stroke-width:2.4;stroke-dasharray:7 5}
+#mapsvg path.data{stroke:var(--g2);stroke-dasharray:3 4}
+#mapsvg text{font-size:11px;fill:var(--g1);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;font-family:inherit}
+#mapsvg text.sms{fill:var(--acc);font-weight:700}
+
+/* ---------- parts & screens ---------- */
+.part{padding:30px 24px 10px;max-width:1900px;margin:0 auto}
+.part-head{border-top:2px solid var(--g3);padding-top:16px;margin-bottom:18px}
+.part-head h2{margin:0 0 4px;font-size:22px}
+.part-head p{margin:0;color:var(--g1);font-size:14px;max-width:900px;line-height:1.45}
+.grid{display:flex;flex-wrap:wrap;gap:44px 34px;zoom:var(--z)}
+.scr .lbl{font-size:15px;margin:0 0 10px 6px;color:var(--g1);display:flex;align-items:center;gap:6px}
+.scr .lbl b{background:var(--ink);color:#fff;border-radius:6px;padding:2px 8px;font-size:14px}
+.scr.flash .phone{outline:5px solid var(--acc);outline-offset:8px}
+body.proto .cover, body.proto .part-head{display:none}
+body.proto .scr{display:none}
+body.proto .scr.cur{display:block}
+body.proto .part:not(:has(.scr.cur)){display:none}
+body.proto .grid{justify-content:center;zoom:var(--pz)}
+body.proto .part{padding-top:18px}
+
+/* ---------- phone shell ---------- */
+.phone{width:390px;height:844px;background:#fff;border:2px solid var(--g1);border-radius:42px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.sb{height:36px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:8px 30px 0;font-size:13px;font-weight:700}
+.sb span:last-child{letter-spacing:1px;font-size:11px}
+.ab{height:52px;flex:none;display:grid;grid-template-columns:72px 1fr 72px;align-items:center;padding:0 8px;border-bottom:1px solid var(--g5)}
+.ab .t{font-weight:700;font-size:17px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ab .l{justify-self:start}.ab .r{justify-self:end;font-size:14px}
+.ab .bk{border:0;background:none;font-size:15px;cursor:pointer;padding:6px;display:flex;align-items:center;gap:2px}
+.ab .bk::before{content:"‹";font-size:28px;line-height:0;margin-top:-3px}
+.ab .bk.x::before{content:"✕";font-size:18px;margin:0}
+.ct{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin}
+.ct > *{flex:none}
+.ft{flex:none;padding:10px 16px;border-top:1px solid var(--g5);display:flex;gap:10px;background:#fff}
+.tb{flex:none;display:flex;border-top:1px solid var(--g4);height:76px;padding-bottom:18px;background:#fff}
+.tb a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;color:var(--g2);cursor:pointer;text-align:center}
+.tb a i{font-style:normal;width:22px;height:22px;border:1.8px solid var(--g3);border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:700}
+.tb a.on{color:var(--ink);font-weight:700}
+.tb a.on i{border-color:var(--ink);background:var(--ink);color:#fff}
+.tb a.plus i{background:var(--acc);border-color:var(--acc);color:#fff;border-radius:50%;width:44px;height:44px;font-size:26px;font-weight:400;margin-top:-16px}
+/* browser chrome */
+.bb{flex:none;background:var(--g6);border-bottom:1px solid var(--g4);padding:4px 12px 8px}
+.url{background:var(--g5);border-radius:12px;height:38px;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:14px;color:var(--g1)}
+.url .dom{flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.url .dom em{font-style:normal;color:var(--g2)}
+.url .aa{font-size:12px;font-weight:700;color:var(--g2)}
+.bnav{flex:none;display:flex;justify-content:space-around;align-items:center;height:62px;padding-bottom:14px;background:var(--g6);border-top:1px solid var(--g4);color:var(--g2);font-size:20px}
+.webtag{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--g2);text-align:center;margin-top:4px}
+
+/* ---------- components ---------- */
+.h1{font-size:26px;font-weight:800;margin:0;line-height:1.15}
+.h2{font-size:19px;font-weight:700;margin:0}
+.muted{color:var(--g2);font-size:13px;margin:0;line-height:1.4}
+.tc{text-align:center}
+.sec{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--g2);margin-top:6px}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.grow{flex:1;min-width:0}
+.two{display:flex;gap:8px}.two > *{flex:1}
+.three{display:flex;gap:6px}.three > *{flex:1}
+.three .btn{font-size:12px;padding:0 6px;white-space:nowrap}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;border:1.5px solid var(--g1);background:#fff;border-radius:12px;font-weight:600;font-size:15px;cursor:pointer;padding:0 14px;text-align:center}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.sm{min-height:36px;font-size:13px;border-radius:10px;padding:0 10px}
+.btn.in{width:auto}
+.btn.ghost{border-color:var(--g4)}
+.btn.dis,.btn[disabled]{opacity:.4;cursor:not-allowed}
+.lnk{background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;font-size:inherit;color:var(--ink);font-weight:600}
+.fld{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--g2)}
+.fld input,.fld textarea,.fld select{font:inherit;font-size:15px;color:var(--ink);border:1.5px solid var(--g3);border-radius:10px;height:46px;padding:0 12px;background:#fff;width:100%}
+.fld textarea{height:78px;padding:10px 12px;resize:none;line-height:1.35}
+.fld .help{font-size:12px;color:var(--g2)}
+.card{border:1.5px solid var(--g4);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;background:#fff}
+.card.tap{cursor:pointer}.card.tap:hover{border-color:var(--g3)}
+.card.sel{border:2px solid var(--ink)}
+.card.soft{background:var(--g6);border-color:var(--g5)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+.row.big{font-size:19px}
+.row > span:last-child{text-align:right}
+hr.hr{height:1px;background:var(--g5);border:0;margin:2px 0;width:100%}
+.chip{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:12px;background:var(--acc-t);color:var(--acc);font-size:12px;font-weight:700;white-space:nowrap;flex:none}
+.chip.off{background:var(--g5);color:var(--g2);text-decoration:line-through}
+.bdg{font-size:11px;font-weight:700;border:1.5px solid var(--g1);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.bdg.paid{background:var(--g1);color:#fff}
+.ph{position:relative;display:flex;align-items:flex-end;justify-content:center;flex:none;border:1.5px solid var(--g3);border-radius:10px;overflow:hidden;
+  background:var(--g5) linear-gradient(to top right,transparent calc(50% - 1px),var(--g3) calc(50% - 1px),var(--g3) calc(50% + 1px),transparent calc(50% + 1px)),
+  linear-gradient(to top left,transparent calc(50% - 1px),var(--g3) calc(50% - 1px),var(--g3) calc(50% + 1px),transparent calc(50% + 1px));}
+.ph span{background:var(--g5);font-size:11px;color:var(--g2);padding:2px 6px;margin-bottom:6px;border-radius:4px}
+.thumbs{display:flex;gap:8px}
+.thumbs .ph{width:84px;height:84px}
+.cam{width:84px;height:84px;border:2px dashed var(--g3);border-radius:10px;display:grid;place-items:center;font-size:12px;color:var(--g1);background:#fff;cursor:pointer;text-align:center;font-weight:600}
+.drop{border:2px dashed var(--g3);border-radius:12px;height:90px;display:grid;place-items:center;font-size:13px;color:var(--g1);font-weight:600;background:#fff}
+.banner{background:var(--g6);border:1.5px solid var(--g4);border-radius:12px;padding:10px 12px;font-size:13px;display:flex;gap:10px;align-items:center}
+.seg{display:flex;background:var(--g5);border-radius:11px;padding:3px;gap:3px;width:100%}
+.seg button{flex:1;border:0;background:none;height:36px;border-radius:8px;font-size:13px;font-weight:600;color:var(--g2);cursor:pointer;white-space:nowrap}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.sw{width:46px;height:28px;border-radius:14px;background:var(--g4);position:relative;flex:none;cursor:pointer;border:0;padding:0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.sw.on{background:var(--g1)}.sw.on::after{left:21px}
+.chk{display:flex;gap:10px;align-items:center;font-size:14px;cursor:pointer}
+.chk input,.opt input,.svc input{width:20px;height:20px;accent-color:var(--g1);flex:none;margin:0}
+.opt{display:flex;gap:12px;align-items:center;border:1.5px solid var(--g4);border-radius:12px;padding:12px;cursor:pointer}
+.opt:has(input:checked){border:2px solid var(--ink)}
+.opt small,.svc small{display:block;color:var(--g2);font-size:12px;margin-top:2px}
+.svc{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--g5);padding:10px 0;cursor:pointer;font-size:14px}
+.qty{display:flex;align-items:center;border:1.5px solid var(--g3);border-radius:10px;overflow:hidden}
+.qty button{width:32px;height:32px;border:0;background:var(--g6);cursor:pointer;font-size:17px}
+.qty span{min-width:30px;text-align:center;font-weight:700}
+.li{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid var(--g5);font-size:15px;cursor:pointer}
+.li small{display:block;color:var(--g2);font-size:12px;margin-top:2px}
+.li .chev::after{content:"›";color:var(--g3);font-size:24px;line-height:0}
+.li .dot{width:9px;height:9px;border-radius:50%;background:var(--ink);flex:none}
+.li .dot.read{background:transparent;border:1.5px solid var(--g4)}
+.ico{width:36px;height:36px;border-radius:10px;background:var(--g5);border:1.5px solid var(--g4);flex:none;display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--g1)}
+.av{width:40px;height:40px;border-radius:50%;background:var(--g4);display:grid;place-items:center;font-weight:700;color:var(--g1);flex:none}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{border:1.5px solid var(--g4);border-radius:14px;padding:12px;cursor:pointer;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.stat b{font-size:30px;line-height:1}
+.stat small{color:var(--g2);font-size:12px}
+.fchips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.fchip{flex:none;border:1.5px solid var(--g3);background:#fff;border-radius:16px;height:32px;padding:0 12px;font-size:13px;cursor:pointer;white-space:nowrap}
+.fchip.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.search{display:flex;align-items:center;gap:8px;border:1.5px solid var(--g3);border-radius:12px;height:46px;padding:0 12px;color:var(--g2)}
+.search input{border:0;outline:0;font:inherit;font-size:15px;flex:1;min-width:0;background:none;color:var(--ink)}
+.search::before{content:"";width:14px;height:14px;border:2px solid var(--g2);border-radius:50%;flex:none}
+.slots{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.slot{border:1.5px solid var(--g3);border-radius:10px;height:46px;display:grid;place-items:center;font-size:12.5px;cursor:pointer;background:#fff;line-height:1.1;text-align:center}
+.slot.full{background:var(--g5);color:var(--g3);border-color:var(--g4);cursor:not-allowed}
+.slot.full::after{content:"Full";display:block;font-size:10px}
+.slot.on{border:2px solid var(--ink);font-weight:700}
+.steps{display:flex;gap:4px;position:relative}
+.steps::before{content:"";position:absolute;left:12%;right:12%;top:13px;height:2px;background:var(--g4)}
+.steps div{flex:1;text-align:center;font-size:11px;color:var(--g2);position:relative}
+.steps div::before{content:attr(data-n);display:grid;place-items:center;width:28px;height:28px;margin:0 auto 4px;border-radius:50%;border:1.5px solid var(--g3);font-weight:700;color:var(--g2);background:#fff;font-size:12px}
+.steps .done::before{content:"✓";background:var(--g1);border-color:var(--g1);color:#fff}
+.steps .on::before{background:var(--acc);border-color:var(--acc);color:#fff}
+.steps .on{color:var(--ink);font-weight:700}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:flex;gap:12px;position:relative;padding-bottom:14px}
+.tl li:last-child{padding-bottom:0}
+.tl li:not(:last-child)::before{content:"";position:absolute;left:8px;top:20px;bottom:2px;width:2px;background:var(--g4)}
+.tl li.done:not(:last-child)::before{background:var(--g1)}
+.tl i{width:18px;height:18px;border-radius:50%;border:2px solid var(--g3);background:#fff;flex:none;margin-top:1px}
+.tl .done i{background:var(--g1);border-color:var(--g1)}
+.tl .cur i{background:var(--acc);border-color:var(--acc);box-shadow:0 0 0 4px var(--acc-t)}
+.tl b{font-size:14px;display:block}
+.tl .next b{color:var(--g2);font-weight:500}
+.tl small{color:var(--g2);font-size:12px}
+.code{font-size:40px;font-weight:800;letter-spacing:.01em;text-align:center;line-height:1}
+.big-etc{font-size:24px;font-weight:800}
+.check{width:64px;height:64px;border-radius:50%;border:3px solid var(--g1);display:grid;place-items:center;font-size:30px;font-weight:800;color:var(--g1)}
+.otp{display:flex;gap:8px;justify-content:space-between}
+.otp span{width:46px;height:54px;border:1.5px solid var(--g3);border-radius:10px;display:grid;place-items:center;font-size:22px;font-weight:700}
+.otp span.cur{border:2px solid var(--ink)}
+.bars{display:flex;align-items:flex-end;gap:10px;height:130px;padding:0 4px;border-bottom:1.5px solid var(--g3)}
+.bars div{flex:1;background:var(--g3);border-radius:5px 5px 0 0;position:relative}
+.bars div.hi{background:var(--g1)}
+.bars div span{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:10px;color:var(--g2)}
+.bars div em{position:absolute;top:-17px;left:-4px;right:-4px;text-align:center;font-size:9.5px;color:var(--g1);font-style:normal}
+.smsprev{background:var(--g5);border-radius:16px 16px 16px 4px;padding:10px 12px;font-size:14px;line-height:1.35}
+.smsprev a{color:var(--acc);text-decoration:underline}
+/* sms app */
+.smsh{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0 10px;border-bottom:1px solid var(--g5);position:relative}
+.smsh .bk2{position:absolute;left:12px;top:10px;font-size:28px;color:var(--g2);border:0;background:none}
+.smsh small{font-size:11px;color:var(--g2)}
+.msgs{gap:8px}
+.msgs .day{text-align:center;font-size:11px;color:var(--g2);margin-top:8px}
+.bub{background:var(--g5);border-radius:18px 18px 18px 5px;padding:10px 14px;font-size:15px;max-width:84%;line-height:1.38;align-self:flex-start}
+.bub a{color:var(--acc);text-decoration:underline;cursor:pointer;font-weight:600}
+.bub.me{align-self:flex-end;background:var(--g1);color:#fff;border-radius:18px 18px 5px 18px}
+.compose{flex:none;display:flex;gap:8px;align-items:center;padding:8px 12px 24px;border-top:1px solid var(--g5)}
+.compose div{flex:1;border:1.5px solid var(--g4);border-radius:20px;height:38px;display:flex;align-items:center;padding:0 14px;color:var(--g3);font-size:14px}
+.tapme{animation:pulse 1.6s ease-in-out infinite;border-radius:4px}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(31,111,235,0)}50%{box-shadow:0 0 0 5px rgba(31,111,235,.22)}}
+@media (prefers-reduced-motion:reduce){.tapme{animation:none}}
+@media (max-width:600px){
+  .cover,.part{padding-left:16px;padding-right:16px}
+  .top{gap:8px 10px}
+  .brand small{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="brand"><b>WashApp</b> wireframes <small>BA 186 · Group 1 · low fidelity</small></div>
+  <div class="seg" id="modeSeg"><button class="on" data-mode="board">Board</button><button data-mode="proto">Click-through</button></div>
+  <label class="zoom">Zoom <input type="range" id="zoom" min="40" max="100" value="70"></label>
+  <div class="flows">Flows <span id="flowBtns"></span></div>
+</header>
+
+<div class="flowbar" id="flowbar" hidden>
+  <button class="tbtn" id="backBtn">‹ Back</button>
+  <select id="jump" aria-label="Jump to screen"></select>
+  <span id="flowTitle"></span>
+  <div class="stps" id="flowSteps"></div>
+  <span id="flowNav"><button class="tbtn" id="prevStep">← Prev</button> <button class="tbtn" id="nextStep">Next →</button></span>
+  <div class="fhint" id="fhint"></div>
+</div>
+
+<section class="cover" id="cover">
+  <h1>WashApp — site map</h1>
+  <p class="lead">Low-fidelity, clickable wireframes for a single-branch laundry shop. Three parts: the <b>Shop app</b> for staff and admin, the <b>tracking website</b> customers open from an SMS link (no download), and the <b>optional customer app</b>. Click any box below to jump to that screen, switch to <b>Click-through</b> to use one phone at a time, or start a flow.</p>
+  <div class="legend">
+    <div class="grp"><b>Screen types</b><div class="items">
+      <span class="lg"><span class="node" style="height:24px;cursor:default"><b>S</b>Shop app</span></span>
+      <span class="lg"><span class="node web" style="height:26px;cursor:default"><b>W</b>Website</span></span>
+      <span class="lg"><span class="node cust" style="height:24px;cursor:default"><b>C</b>Customer app</span></span>
+      <span class="lg"><span class="node sms" style="height:24px;cursor:default"><b>SMS</b>Text message</span></span>
+    </div></div>
+    <div class="grp"><b>Lines</b><div class="items">
+      <span class="lg"><svg width="40" height="10"><path d="M2 5H38" stroke="#6e6e73" stroke-width="1.6"/></svg>Navigation</span>
+      <span class="lg"><svg width="40" height="10"><path d="M2 5H38" stroke="#1f6feb" stroke-width="2.4" stroke-dasharray="7 5"/></svg>SMS link (shop → website)</span>
+      <span class="lg"><svg width="40" height="10"><path d="M2 5H38" stroke="#6e6e73" stroke-width="1.6" stroke-dasharray="3 4"/></svg>Hand-off between parts</span>
+    </div></div>
+    <div class="grp"><b>Status chips</b><div class="items" id="chipLegend"></div></div>
+  </div>
+  <div class="flowlist" id="flowList"></div>
+  <div class="mapwrap"><div class="map" id="map"><svg id="mapsvg"></svg></div></div>
+</section>
+
+<main id="parts"></main>
+
+<script>
+(function(){
+"use strict";
+/* ============ helpers ============ */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const chip = (s) => `<span class="chip${s==='Cancelled'?' off':''}">${s}</span>`;
+const ph = (label, h, w, extra) => `<div class="ph" style="height:${h||120}px;${w?`width:${w}px;`:''}${extra||''}">${label?`<span>${label}</span>`:''}</div>`;
+const btn = (t, go, cls, attrs) => `<button class="btn ${cls||''}" ${go?`data-go="${go}"`:''} ${attrs||''}>${t}</button>`;
+const fld = (label, val, place, attrs) => `<label class="fld"><span>${label}</span><input value="${val||''}" placeholder="${place||''}" ${attrs||''}></label>`;
+const area = (label, val, place) => `<label class="fld"><span>${label}</span><textarea placeholder="${place||''}">${val||''}</textarea></label>`;
+const row = (l, r, cls) => `<div class="row ${cls||''}"><span>${l}</span><span>${r}</span></div>`;
+const seg = (items, on) => `<div class="seg">${items.map((t,i)=>`<button class="${i===on?'on':''}">${t}</button>`).join('')}</div>`;
+const sw = on => `<button class="sw ${on?'on':''}" aria-label="toggle"></button>`;
+const sec = t => `<div class="sec">${t}</div>`;
+const unpaid = '<span class="bdg">Unpaid</span>', paid = '<span class="bdg paid">Paid</span>';
+const steps = n => `<div class="steps">${['Customer','Items & photo','Services','Summary'].map((t,i)=>`<div data-n="${i+1}" class="${i+1<n?'done':i+1===n?'on':''}">${t}</div>`).join('')}</div>`;
+const thumbs = (n, labels) => `<div class="thumbs">${Array.from({length:n},(_,i)=>ph(labels?labels[i]:'Photo '+(i+1),84,84)).join('')}</div>`;
+const tl = items => `<ol class="tl">${items.map(([l,t,s])=>`<li class="${s}"><i></i><div><b>${l}</b>${t?`<small>${t}</small>`:''}</div></li>`).join('')}</ol>`;
+const TL_STAFF = tl([['Received','Today 9:12 AM · by Jun (counter)','done'],['Washing','Today 10:05 AM · by Liza (washer)','cur'],['Drying','','next'],['Folding/Ironing','','next'],['Out for Delivery','Slot 5:00–7:00 PM','next'],['Completed','','next']]);
+const TL_CUST = tl([['Received','Today 9:12 AM','done'],['Washing','Today 10:05 AM','cur'],['Drying','','next'],['Folding/Ironing','','next'],['Out for Delivery','Today 5:00–7:00 PM','next'],['Completed','','next']]);
+const PRICE = `<div class="card">${row('Wash-Dry-Fold · 7 kg × ₱30','₱210')}${row('Iron · 5 pcs × ₱15','₱75')}${row('<span class="muted">Subtotal</span>','₱285')}${row('Delivery fee','₱50')}${row('Discount','₱0')}<hr class="hr">${row('<b>Total</b>','<b>₱335</b>','big')}</div>`;
+const ocard = (code, name, meta, status, etc, pay, go) => `<div class="card tap" data-go="${go}"><div class="row"><b>${code}</b>${chip(status)}</div><div class="row muted"><span>${name} · ${meta}</span></div><div class="row"><span class="muted">ETC ${etc}</span>${pay}</div></div>`;
+const li = (ico, title, sub, go, right) => `<div class="li" ${go?`data-go="${go}"`:''}>${ico!==null?`<span class="ico">${ico}</span>`:''}<div class="grow">${title}${sub?`<small>${sub}</small>`:''}</div>${right!==undefined?right:'<span class="chev"></span>'}</div>`;
+const lock = '<svg width="11" height="13" viewBox="0 0 11 13" aria-hidden="true"><rect x="1" y="5.5" width="9" height="7" rx="1.5" fill="#6e6e73"/><path d="M3 5.5V4a2.5 2.5 0 0 1 5 0v1.5" stroke="#6e6e73" stroke-width="1.4" fill="none"/></svg>';
+const gcashBlock = (submitGo) => `
+  <div class="card">
+    ${row('Pay to','<b>Linis Laundry Shop</b>')}
+    ${row('GCash no.','<b>0917 555 0101</b>')}
+    <div class="center">${ph('Shop GCash QR',170,170)}</div>
+    ${row('Amount due','<b class="h2">₱335</b>')}
+    <button class="btn sm ghost">Copy GCash number</button>
+  </div>
+  ${sec('After paying in GCash')}
+  ${fld('GCash reference no.','','13-digit ref no. from your receipt','inputmode="numeric"')}
+  <div class="drop">+ Upload screenshot (optional)</div>
+  <p class="muted">The shop checks your reference no. You'll get a "Payment received" SMS once confirmed.</p>`;
+
+/* ============ screen definitions ============ */
+const S = [];
+const add = o => S.push(o);
+
+/* ---------- Part 1: Shop app ---------- */
+add({id:'E1', name:'Splash / Welcome', part:'shop', body:`
+  <div class="center" style="flex:1">
+    ${ph('Logo',112,112,'border-radius:28px')}
+    <div class="h1">WashApp</div>
+    <p class="muted">Linis Laundry Shop · Brgy. San Isidro<br>Track your laundry from drop-off to delivery.</p>
+  </div>
+  ${btn('Track my laundry','E2','p')}
+  ${btn("I'm shop staff",'E4')}
+  <p class="muted tc">No app? Track in any browser at <button class="lnk" data-go="W1">washapp.ph</button></p>`});
+
+add({id:'E4', name:'Staff Login', part:'shop', bar:{t:'Staff Login', back:'E1'}, body:`
+  <div class="center" style="padding:14px 0 6px">${ph('Logo',72,72,'border-radius:18px')}<div class="h2">Shop staff & admin</div></div>
+  ${seg(['Email + password','Staff PIN'],0)}
+  ${fld('Email','maricel@linislaundry.ph','name@shop.ph','type="email"')}
+  ${fld('Password','password','','type="password"')}
+  ${btn('Log in','S1','p')}
+  <p class="muted tc">Forgot your password or PIN? Ask the shop owner to reset it in Staff Accounts.</p>`});
+
+add({id:'S1', name:'Dashboard', part:'shop', tabs:'shop', tab:'S1', bar:{t:'Dashboard', r:'<span class="av" style="width:32px;height:32px;font-size:13px">M</span>'}, body:`
+  <div><p class="muted">Saturday, Nov 29</p><div class="h2">Good morning, Maricel</div></div>
+  <div class="stats">
+    <div class="stat" data-go="S2">${chip('Received')}<b>6</b><small>orders</small></div>
+    <div class="stat" data-go="S2">${chip('Washing')}<b>4</b><small>orders</small></div>
+    <div class="stat" data-go="S2">${chip('Ready for Pickup')}<b>3</b><small>orders</small></div>
+    <div class="stat" data-go="S12">${chip('Out for Delivery')}<b>2</b><small>orders</small></div>
+  </div>
+  <div class="card">
+    ${row('Due today','<b>9</b>')}
+    ${row('Overdue','<b>1</b>')}
+    ${row('Unpaid total','<b>₱2,140</b>')}
+    ${row('Unclaimed 30+ days','<b>2 ⚑</b>')}
+  </div>
+  ${sec("Today's queue · by ETC")}
+  ${ocard('WA-1129-0038','Ben Cruz','5 kg','Washing','3:00 PM',paid,'S8')}
+  ${ocard('WA-1129-0042','Ana Reyes','7 kg','Washing','5:00 PM',unpaid,'S8')}
+  <div class="two">${btn('+ New order','S3','sm')}${btn('Claim / Hand-over','S11','sm')}</div>`});
+
+add({id:'S2', name:'Orders List', part:'shop', tabs:'shop', tab:'S2', bar:{t:'Orders', r:'<button class="lnk" data-go="S11">Claim</button>'}, body:`
+  <div class="search"><input placeholder="Search code, name or mobile no."></div>
+  <div class="fchips">${['All','Received','Washing','Drying','Folding/Ironing','Ready for Pickup','Out for Delivery','Completed','Cancelled'].map(s=>`<button class="fchip ${s==='Washing'?'on':''}">${s}</button>`).join('')}</div>
+  ${row('<span class="muted">4 orders in Washing</span>','<button class="lnk">Sort: ETC (soonest) ▾</button>')}
+  ${ocard('WA-1129-0038','Ben Cruz','5 kg · claim','Washing','Today 3:00 PM',paid,'S8')}
+  ${ocard('WA-1129-0040','Carla Dizon','6 kg · claim','Washing','Today 4:30 PM',unpaid,'S8')}
+  ${ocard('WA-1129-0042','Ana Reyes','7 kg · delivery','Washing','Today 5:00 PM',unpaid,'S8')}
+  ${ocard('WA-1129-0045','Dan Lim','9 kg · claim','Washing','Today 6:30 PM',paid,'S8')}`});
+
+add({id:'S3', name:'New Order – Customer', part:'shop', tabs:'shop', tab:'S3', bar:{t:'New Order', back:'S2', x:true}, body:`
+  ${steps(1)}
+  <div class="h2">Who is this order for?</div>
+  <div class="search"><input value="0917 123 4521" placeholder="Search by mobile no. or name"></div>
+  ${sec('1 customer found')}
+  <div class="card sel">
+    <div class="row"><b>Ana Reyes</b><span class="bdg paid">✓ Selected</span></div>
+    <p class="muted">0917 123 4521 · 12 past orders<br>Blk 4 Lot 12, Mabini St., Brgy. San Isidro</p>
+  </div>
+  ${sec('Or add a new customer')}
+  ${fld('Full name','','e.g. Juan Dela Cruz')}
+  ${fld('Mobile no.','','09XX XXX XXXX','inputmode="tel"')}
+  ${btn('Add new customer','', 'sm ghost')}`,
+  foot: btn('Next: Items & photo','S4','p')});
+
+add({id:'S4', name:'New Order – Items & Photo', part:'shop', tabs:'shop', tab:'S3', bar:{t:'New Order', back:'S3'}, body:`
+  ${steps(2)}
+  <div class="two">${fld('Weight (kg)','7.0','0.0','inputmode="decimal"')}${fld('Number of pieces','38','0','inputmode="numeric"')}</div>
+  <p class="muted">Minimum load is 5 kg. Loads under 5 kg are billed as 5 kg.</p>
+  ${area('Item notes (stains, colors, delicates)','White blouse with coffee stain. Separate dark colors. 1 silk scarf (delicate).')}
+  ${sec('Drop-off photos · 1 to 3')}
+  <div class="thumbs"><div class="cam">+<br>Take photo</div>${ph('Photo 1',84,84)}${ph('Photo 2',84,84)}${ph('Photo 3',84,84)}</div>
+  <p class="muted">Photos are shown to the customer on the tracking page.</p>`,
+  foot: btn('Back','S3','in')+btn('Next: Services','S5','p')});
+
+add({id:'S5', name:'New Order – Services', part:'shop', tabs:'shop', tab:'S3', bar:{t:'New Order', back:'S4'}, body:`
+  ${steps(3)}
+  ${sec('Services')}
+  <div>
+    <label class="svc"><input type="checkbox" checked><div class="grow"><b>Wash-Dry-Fold</b><small>₱30 / kg · min 5 kg · 8 hrs</small></div><b>7 kg</b></label>
+    <label class="svc"><input type="checkbox" checked><div class="grow"><b>Iron</b><small>₱15 / piece · 4 hrs</small></div><div class="qty"><button data-q="-1">−</button><span>5</span><button data-q="1">+</button></div></label>
+    <label class="svc"><input type="checkbox"><div class="grow"><b>Dry Clean</b><small>₱180 / piece · 48 hrs</small></div><div class="qty"><button data-q="-1">−</button><span>0</span><button data-q="1">+</button></div></label>
+    <label class="svc"><input type="checkbox"><div class="grow"><b>Fabric conditioner</b><small>₱20 flat add-on</small></div></label>
+  </div>
+  <div class="card"><div class="row"><div><b>Express</b><small class="muted" style="display:block">Halves the turnaround · +₱100</small></div>${sw(false)}</div></div>
+  ${sec('Claim or delivery')}
+  ${seg(['Claim at shop','Delivery'],1)}
+  <div class="card">
+    ${row('<b>Deliver to</b>','<button class="lnk">Change</button>')}
+    <p class="muted">Blk 4 Lot 12, Mabini St., Brgy. San Isidro</p>
+    ${row('Delivery fee','₱50')}
+  </div>`,
+  foot: btn('Back','S4','in')+btn('Next: Summary','S6','p')});
+
+add({id:'S6', name:'New Order – Summary', part:'shop', tabs:'shop', tab:'S3', bar:{t:'New Order', back:'S5'}, body:`
+  ${steps(4)}
+  <div class="card soft">
+    ${row('Customer','<b>Ana Reyes</b> · 0917 *** 4521')}
+    ${row('Load','7 kg · 38 pcs · 3 photos')}
+    ${row('Fulfillment','Delivery · 5:00–7:00 PM')}
+  </div>
+  ${sec('Price · computed from the price list')}
+  ${PRICE}
+  <div class="card">
+    ${row('Estimated completion','<b>Today, 5:00 PM</b>')}
+    <p class="muted">Received 9:12 AM + 8 hrs (longest service turnaround). Express is off.</p>
+    <button class="lnk" style="align-self:flex-start;font-size:13px">Override ETC with a reason</button>
+  </div>
+  ${sec('Payment')}
+  ${seg(['Pay now','Pay on claim'],1)}
+  ${seg(['Cash','GCash'],0)}
+  <p class="muted">Balance due on claim or delivery: <b>₱335</b></p>`,
+  foot: btn('Back','S5','in')+btn('Confirm order','S7','p')});
+
+add({id:'S7', name:'Order Created', part:'shop', tabs:'shop', tab:'S3', bar:{t:'Order Created'}, body:`
+  <div class="center" style="padding-top:6px">
+    <div class="check">✓</div>
+    <div class="h2">Order created</div>
+    <p class="muted">Show this code to the customer or print a stub.</p>
+    <div class="muted">Tracking code</div>
+    <div class="code">WA-1129-0042</div>
+    ${ph('QR · washapp.ph/t/WA-1129-0042',150,150)}
+  </div>
+  <div class="card soft">
+    <div class="row"><b>✓ SMS sent to 0917 *** 4521</b><span class="muted">9:13 AM</span></div>
+    <div class="smsprev">WashApp: We received your laundry WA-1129-0042 (7 kg). Total P335, ETC today 5:00 PM. Track: <a>washapp.ph/t/0042</a></div>
+    <button class="lnk tapme" data-go="SMS" style="align-self:flex-start;font-size:13px">See it on the customer's phone →</button>
+  </div>
+  <div class="two">${btn('Resend SMS','','sm')}${btn('Print stub','','sm')}</div>
+  ${btn('Open order','S8','p')}
+  ${btn('Start another order','S3','ghost')}`});
+
+add({id:'S8', name:'Order Details (staff)', part:'shop', tabs:'shop', tab:'S2', bar:{t:'WA-1129-0042', back:'S2', r:'<button class="lnk">Edit</button>'}, body:`
+  <div class="row"><div><div class="h2">Ana Reyes</div><p class="muted">0917 123 4521</p></div>${chip('Washing')}</div>
+  <div class="card">
+    ${row('ETC','<b>Today, 5:00 PM</b>')}
+    ${row('Payment',unpaid+' &nbsp;<b>₱335</b> due')}
+    ${row('Fulfillment','Delivery · 5:00–7:00 PM')}
+  </div>
+  ${btn('Update status','S9','p')}
+  <div class="three">${btn('Record payment','S10','sm')}${btn('Add photo','','sm')}${btn('Hand-over','S11','sm')}</div>
+  <p class="muted">Last SMS: "Received" · 9:13 AM · <button class="lnk" data-go="SMS">View</button></p>
+  ${sec('Status timeline')}
+  ${TL_STAFF}
+  ${sec('Drop-off photos')}
+  ${thumbs(3)}
+  ${sec('Items')}
+  <div class="card">${row('Weight','7 kg')}${row('Pieces','38')}<p class="muted">White blouse with coffee stain. Separate dark colors. 1 silk scarf (delicate).</p></div>
+  ${sec('Price')}
+  ${PRICE}
+  ${sec('Delivery')}
+  <div class="card">
+    <p class="muted" style="color:var(--ink)">Blk 4 Lot 12, Mabini St., Brgy. San Isidro</p>
+    ${row('Slot','Today 5:00–7:00 PM')}
+    ${row('Rider','Not assigned · <button class="lnk" data-go="S12">Assign</button>')}
+  </div>`});
+
+add({id:'S9', name:'Update Status', part:'shop', tabs:'shop', tab:'S2', bar:{t:'Update Status', back:'S8'}, body:`
+  <div class="card soft">${row('<b>WA-1129-0042</b> · Ana Reyes','')}${row('Current status',chip('Washing'))}</div>
+  ${sec('Move to')}
+  <label class="opt"><input type="radio" name="ns" value="Drying"><div><b>Drying</b><small>Next step</small></div></label>
+  <label class="opt"><input type="radio" name="ns" value="Folding/Ironing"><div><b>Folding/Ironing</b></div></label>
+  <label class="opt"><input type="radio" name="ns" value="Ready for Pickup" checked><div><b>Ready for Pickup</b><small>Claim-at-shop orders</small></div></label>
+  <label class="opt"><input type="radio" name="ns" value="Out for Delivery"><div><b>Out for Delivery</b><small>Delivery orders · rider assigned</small></div></label>
+  ${area('Remarks (optional)','','e.g. Extra rinse for the stained blouse')}
+  <label class="chk"><input type="checkbox" id="s9sms" checked> <b>Send SMS to customer</b></label>
+  <p class="muted" id="s9note"></p>
+  <div class="card soft">
+    ${row('<span class="sec" style="margin:0">SMS preview</span>','<span class="muted" id="s9cnt"></span>')}
+    <div class="smsprev" id="s9prev"></div>
+    <p class="muted">App users also get a push notification.</p>
+  </div>`,
+  foot: btn('Cancel','S8','in')+btn('Save status','S8','p')});
+
+add({id:'S10', name:'Record Payment', part:'shop', tabs:'shop', tab:'S2', bar:{t:'Record Payment', back:'S8'}, body:`
+  <div class="card soft">${row('Order','<b>WA-1129-0042</b> · Ana Reyes')}${row('Amount due','<b class="h2">₱335</b>')}</div>
+  ${fld('Amount received (₱)','335.00','0.00','inputmode="decimal"')}
+  ${sec('Mode')}
+  ${seg(['Cash','GCash'],0)}
+  <div class="card">${row('Cash tendered','₱500')}${row('Change','<b>₱165</b>')}</div>
+  ${sec('If GCash')}
+  ${fld('GCash reference no.','','13-digit ref no.','inputmode="numeric"')}
+  <div class="row"><span class="muted">Receipt photo (optional)</span></div>
+  ${ph('GCash screenshot',110)}
+  <p class="muted">Marking as Paid sends the "Payment received" SMS.</p>`,
+  foot: btn('Mark as Paid','S8','p')});
+
+add({id:'S11', name:'Claim / Hand-over', part:'shop', tabs:'shop', tab:'S2', bar:{t:'Claim / Hand-over', back:'S2'}, body:`
+  ${ph('Camera · scan the QR on the claim stub',170)}
+  <div class="two" style="align-items:flex-end">${fld('Or type the tracking code','WA-1129-0042')}<div style="flex:0 0 auto">${btn('Find','','in')}</div></div>
+  <div class="card sel">
+    <div class="row"><b>WA-1129-0042</b>${chip('Ready for Pickup')}</div>
+    ${row('Name on order','<b>Ana Reyes</b>')}
+    <label class="chk"><input type="checkbox" checked> Name checked with the customer</label>
+    <hr class="hr">
+    ${row('Balance','<b>₱335</b> '+unpaid)}
+    ${btn('Record payment','S10','sm')}
+  </div>
+  <p class="muted">Claiming needs the tracking code and a ₱0 balance.</p>`,
+  foot: btn('Mark Claimed → Completed','S2','p')});
+
+add({id:'S12', name:'Deliveries', part:'shop', tabs:'shop', tab:'S12', bar:{t:'Deliveries'}, body:`
+  ${seg(['Today (4)','New requests (1)'],0)}
+  ${sec('New pickup request')}
+  <div class="card">
+    <div class="row"><b>WA-1129-0043</b>${chip('Scheduled pickup')}</div>
+    <p class="muted" style="color:var(--ink)">Lito Garcia · 0918 *** 7730<br>Purok 3, Brgy. San Isidro</p>
+    ${row('Requested slot','<b>Today 2:00–4:00 PM</b>')}
+    <p class="muted">Booked on the website. Weight and total after pickup.</p>
+    <div class="two">${btn('Accept','','sm p')}${btn('Reschedule','','sm')}</div>
+  </div>
+  ${sec('Today')}
+  <div class="card">
+    <div class="row"><b>Pickup · WA-1129-0043</b><span class="muted">2:00–4:00 PM</span></div>
+    ${row('Rider','<b>Paolo (rider)</b>')}
+    ${btn('Weigh & confirm at the door','S4','sm p')}
+  </div>
+  <div class="card">
+    <div class="row"><b>Delivery · WA-1129-0042</b>${chip('Washing')}</div>
+    <p class="muted" style="color:var(--ink)">Ana Reyes · Blk 4 Lot 12, Mabini St.</p>
+    ${row('Slot','5:00–7:00 PM')}
+    <label class="fld"><span>Rider</span><select><option>Paolo (rider)</option><option>Jun (counter)</option></select></label>
+    <div class="two">${btn('Out for delivery','','sm')}${btn('Delivered + photo','','sm')}</div>
+  </div>
+  <div class="card soft">
+    <div class="row"><b>Pickup · WA-1129-0039</b>${chip('Received')}</div>
+    <p class="muted">Done 10:40 AM by Paolo · photo saved</p>
+  </div>`});
+
+add({id:'S13', name:'More (menu)', part:'shop', tabs:'shop', tab:'S13', bar:{t:'More'}, body:`
+  <div class="row" style="justify-content:flex-start;gap:12px"><span class="av">M</span><div><b>Maricel Santos</b><p class="muted">Owner · Admin</p></div></div>
+  <div>
+    ${li('₱','Services & Pricing','Admin only','S14')}
+    ${li('ST','Staff Accounts','Admin only','S15')}
+    ${li('⚙','Shop Settings','Admin only · SMS events, fees, hours','S16')}
+    ${li('▤','Reports','Admin only · optional','S17')}
+    ${li('✓','Claim / Hand-over','','S11')}
+    ${li('↩','Log out','','E1')}
+  </div>
+  <p class="muted">Staff accounts see only Claim / Hand-over and Log out here.</p>`});
+
+add({id:'S14', name:'Services & Pricing (admin)', part:'shop', tabs:'shop', tab:'S13', bar:{t:'Services & Pricing', back:'S13', r:'<button class="lnk">+ Add</button>'}, body:`
+  <div>
+    ${li(null,'<b>Wash-Dry-Fold</b>','Per kg · ₱30 · min 5 kg · 8 hrs','','<span class="bdg paid">Editing</span>')}
+    ${li(null,'Iron','Per piece · ₱15 · 4 hrs','','<span class="bdg">Active</span>')}
+    ${li(null,'Dry Clean','Per piece · ₱180 · 48 hrs','','<span class="bdg">Active</span>')}
+    ${li(null,'Express','Flat · ₱100 · halves turnaround','','<span class="bdg">Active</span>')}
+    ${li(null,'Fabric conditioner','Flat add-on · ₱20','','<span class="bdg">Active</span>')}
+    ${li(null,'<span style="color:var(--g2)">Comforter / Blanket</span>','Per piece · ₱150 · 24 hrs','','<span class="bdg" style="opacity:.5">Inactive</span>')}
+  </div>
+  <div class="card">
+    <b>Edit service</b>
+    ${fld('Name','Wash-Dry-Fold')}
+    <div class="fld"><span>Pricing type</span>${seg(['Per kg','Per piece','Flat'],0)}</div>
+    <div class="two">${fld('Rate (₱)','30')}${fld('Min qty','5')}</div>
+    ${fld('Turnaround (hours)','8')}
+    ${row('Active',sw(true))}
+    ${btn('Save changes','','p')}
+    <p class="muted">New rates apply to new orders only. Old orders keep the rate at the time they were made.</p>
+  </div>`});
+
+add({id:'S15', name:'Staff Accounts (admin)', part:'shop', tabs:'shop', tab:'S13', bar:{t:'Staff Accounts', back:'S13'}, body:`
+  <div>
+    ${li('MS','Maricel Santos','Admin · Owner (you)','','<span class="bdg paid">Admin</span>')}
+    ${li('JB','Jun Bautista','Staff · Counter · PIN login','','<button class="btn sm in ghost">Deactivate</button>')}
+    ${li('LT','Liza Torres','Staff · Washer · PIN login','','<button class="btn sm in ghost">Deactivate</button>')}
+    ${li('PR','Paolo Ramos','Staff · Rider · PIN login','','<button class="btn sm in ghost">Deactivate</button>')}
+    ${li('RV','<span style="color:var(--g2)">Rico Villanueva</span>','Deactivated Oct 30','','<button class="btn sm in ghost">Reactivate</button>')}
+  </div>
+  ${sec('Add staff')}
+  ${fld('Name','','e.g. Joy Mendoza')}
+  ${fld('Email or 4-digit PIN','','name@shop.ph or 1234')}
+  <div class="fld"><span>Role</span>${seg(['Staff','Admin'],0)}</div>
+  ${btn('Add staff','','p')}`});
+
+add({id:'S16', name:'Shop Settings (admin)', part:'shop', tabs:'shop', tab:'S13', bar:{t:'Shop Settings', back:'S13'}, body:`
+  ${sec('Shop info')}
+  ${fld('Shop name','Linis Laundry Shop')}
+  ${fld('Address','Mabini St., Brgy. San Isidro')}
+  <div class="two">${fld('Contact no.','0917 555 0101')}${fld('Hours','8:00 AM – 8:00 PM')}</div>
+  ${sec('Payments')}
+  <div class="row" style="align-items:flex-end">${fld('GCash no.','0917 555 0101')}${ph('GCash QR',70,70)}</div>
+  ${sec('Orders & delivery')}
+  <div class="two">${fld('Delivery fee (₱)','50')}${fld('Minimum load (kg)','5')}</div>
+  <div class="two">${fld('Pickups per 2-hr slot','3')}${fld('Flag unclaimed after','30 days')}</div>
+  ${sec('SMS · 1,240 credits left')}
+  <div class="card">
+    ${[['Received',1],['Washing',0],['Drying',0],['Folding/Ironing',0],['Ready for Pickup',1],['Out for Delivery',1],['Completed',1],['Payment received',1]].map(([s,on])=>row(s,sw(on))).join('')}
+  </div>
+  ${area('Template · Ready for Pickup','WashApp: {code} is READY for pickup. Due: P{due}. Track: {link}')}`,
+  foot: btn('Save settings','','p')});
+
+add({id:'S17', name:'Reports (admin, optional)', part:'shop', tabs:'shop', tab:'S13', bar:{t:'Reports', back:'S13'}, body:`
+  ${seg(['Today','7 days','30 days'],1)}
+  <div class="stats">
+    <div class="stat"><small>Orders</small><b>96</b></div>
+    <div class="stat"><small>Revenue</small><b>₱28.9k</b></div>
+    <div class="stat"><small>Unpaid</small><b>₱2,140</b></div>
+    <div class="stat"><small>Avg. order</small><b>₱301</b></div>
+  </div>
+  ${sec('Revenue by day (₱)')}
+  <div class="bars" style="margin:18px 0 22px">${[['Sun',3.1],['Mon',3.8],['Tue',3.4],['Wed',4.2],['Thu',3.9],['Fri',5.1],['Sat',5.4]].map(([d,v],i)=>`<div class="${i===6?'hi':''}" style="height:${v/5.6*100}%"><em>${v}k</em><span>${d}</span></div>`).join('')}</div>
+  ${sec('Unpaid orders')}
+  <div>
+    ${li(null,'WA-1129-0042 · Ana Reyes','Washing · ETC today 5:00 PM','S8','<b>₱335</b>')}
+    ${li(null,'WA-1129-0040 · Carla Dizon','Washing · ETC today 4:30 PM','S8','<b>₱180</b>')}
+    ${li(null,'WA-1128-0031 · Mark Uy','Ready for Pickup · since yesterday','S8','<b>₱410</b>')}
+  </div>`});
+
+/* ---------- SMS bridge ---------- */
+add({id:'SMS', name:"SMS · customer's Messages app", part:'sms', chrome:'sms', body:`
+  <div class="day">Today 9:13 AM</div>
+  <div class="bub">WashApp: We received your laundry WA-1129-0042 (7 kg). Total P335, ETC today 5:00 PM. Track: <a data-go="W1" data-prefill class="tapme">washapp.ph/t/0042</a></div>
+  <div class="day">Today 4:48 PM</div>
+  <div class="bub">WashApp: WA-1129-0042 is READY for pickup. Due: P335. Track: <a data-go="W1" data-prefill>washapp.ph/t/0042</a></div>
+  <div class="day">Today 5:20 PM</div>
+  <div class="bub">WashApp: Payment of P335 received for WA-1129-0042. Salamat! Track: <a data-go="W1" data-prefill>washapp.ph/t/0042</a></div>
+  <p class="muted tc" style="margin-top:auto">Tap any link to open the tracking website. No app or account needed.</p>`});
+
+/* ---------- Part 2: Tracking website ---------- */
+add({id:'W1', name:'Track Page', part:'web', chrome:'web', url:'washapp.ph/t/WA-1129-0042', body:`
+  <div id="w1ban" class="banner">↪ Opened from your SMS link. Your code is filled in.</div>
+  <div class="center" style="padding-top:4px">${ph('Shop logo',64,64,'border-radius:16px')}<b>Linis Laundry Shop</b><p class="muted" style="margin-top:-6px">Order tracking by WashApp</p></div>
+  <div class="h1 tc">Track your laundry</div>
+  ${fld('Tracking code','WA-1129-0042','WA-MMDD-0000','id="w1code"')}
+  ${fld('Last 4 digits of your mobile no.','','e.g. 4521','inputmode="numeric" maxlength="4"')}
+  <p class="muted">We ask for this so a forwarded link shows nothing private.</p>
+  ${btn('Track','W2','p')}
+  <div class="row" style="color:var(--g3)"><hr class="hr"><span style="font-size:12px;padding:0 6px">or</span><hr class="hr"></div>
+  ${btn('Book a pickup','W4')}
+  <p class="muted tc">Lost the text? Type the code from your claim stub.</p>
+  <p class="muted tc" style="margin-top:auto">Mabini St., Brgy. San Isidro · 0917 555 0101 · Open 8 AM–8 PM</p>`});
+
+add({id:'W2', name:'Order Status Page', part:'web', chrome:'web', url:'washapp.ph/t/WA-1129-0042', body:`
+  <div class="row"><div><div class="h2">WA-1129-0042</div><p class="muted">Ana R. · 7 kg · Delivery</p></div>${chip('Washing')}</div>
+  <div class="card soft"><p class="muted">Estimated completion</p><div class="big-etc">Today, 5:00 PM</div><p class="muted">Delivery slot 5:00–7:00 PM</p></div>
+  ${sec('Progress')}
+  ${TL_CUST}
+  ${sec('Drop-off photos')}
+  ${thumbs(3)}
+  ${sec('Price breakdown')}
+  ${PRICE}
+  <div class="card">
+    ${row('Amount due','<b class="h2">₱335</b>')}
+    ${row('Payment',unpaid)}
+    ${btn('Pay with GCash','W3','p')}
+    <p class="muted tc">Or pay cash when your laundry arrives.</p>
+  </div>
+  <div class="card">
+    <b>Linis Laundry Shop</b>
+    <p class="muted">Mabini St., Brgy. San Isidro · Open 8 AM–8 PM</p>
+    ${row('0917 555 0101','<button class="btn sm in">Call shop</button>')}
+  </div>
+  ${btn('Cancel pickup','','ghost dis','disabled')}
+  <p class="muted tc" style="margin-top:-6px">Cancelling is possible only before the rider is on the way.</p>
+  <div class="banner"><div class="grow"><b>Get the app for history and alerts</b><p class="muted">All your orders in one place, plus push alerts.</p></div><button class="btn sm in" data-go="E3">Get app</button></div>
+  <p class="muted tc"><button class="lnk" data-go="W1">Track another order</button></p>`});
+
+add({id:'W3', name:'Pay with GCash (web)', part:'web', chrome:'web', url:'washapp.ph/t/WA-1129-0042/pay', body:`
+  <button class="lnk" data-go="W2" style="align-self:flex-start">‹ Order status</button>
+  <div class="h1">Pay with GCash</div>
+  <p class="muted">Order WA-1129-0042</p>
+  ${gcashBlock()}
+  ${btn('Submit reference no.','W2','p')}`});
+
+add({id:'W4', name:'Book a Pickup (web)', part:'web', chrome:'web', url:'washapp.ph/book', body:`
+  <div id="w4ok" class="card sel" hidden>
+    <div class="row"><b>✓ Pickup requested</b>${chip('Scheduled pickup')}</div>
+    <p class="muted">Your tracking code</p>
+    <div class="code" style="font-size:30px;text-align:left">WA-1129-0043</div>
+    <p class="muted">We texted 0918 *** 7730. You'll get another SMS once the shop confirms your slot.</p>
+    ${btn('Track this pickup','W1','sm')}
+  </div>
+  <button class="lnk" data-go="W1" style="align-self:flex-start">‹ Back</button>
+  <div class="h1">Book a pickup</div>
+  <p class="muted">No account needed. A rider collects and weighs your laundry.</p>
+  ${fld('Full name','Lito Garcia')}
+  ${fld('Mobile no.','0918 222 7730','09XX XXX XXXX','inputmode="tel"')}
+  ${fld('Pickup address','Purok 3, Brgy. San Isidro')}
+  <div class="fld"><span>Date</span>${seg(['Today','Tomorrow','Pick a date'],0)}</div>
+  <div class="fld"><span>2-hour slot</span>
+    <div class="slots">${[['8–10 AM',1],['10–12 NN',0],['12–2 PM',1],['2–4 PM',0,1],['4–6 PM',0],['6–8 PM',0]].map(([t,full,on])=>`<button class="slot ${full?'full':''} ${on?'on':''}">${t}</button>`).join('')}</div>
+  </div>
+  ${area('Notes for the rider','','e.g. Gate is beside the sari-sari store')}
+  <div class="card soft">${row('Pickup & delivery fee','₱50')}<p class="muted">Price is final after weighing.</p></div>
+  <button class="btn p" data-show="w4ok">Submit</button>`});
+
+/* ---------- Part 3: Customer app ---------- */
+add({id:'E2', name:'Track Order (guest)', part:'cust', bar:{t:'Track Order', back:'E1'}, body:`
+  <div class="h2">Track an order</div>
+  <p class="muted">No account needed. Use the code from your SMS or claim stub.</p>
+  ${fld('Tracking code','WA-1129-0042','WA-MMDD-0000')}
+  ${fld('Last 4 digits of your mobile no.','4521','e.g. 4521','inputmode="numeric" maxlength="4"')}
+  ${btn('Track','C2','p')}
+  <p class="muted tc">Regular customer? <button class="lnk" data-go="E3">Log in for all orders</button></p>`});
+
+add({id:'E3', name:'Customer Login', part:'cust', bar:{t:'Log in', back:'E1'}, body:`
+  <div class="h2">Log in with your mobile no.</div>
+  <p class="muted">We'll text you a 6-digit code. No password needed.</p>
+  ${fld('Mobile no.','0917 123 4521','09XX XXX XXXX','inputmode="tel"')}
+  ${btn('Send OTP','','')}
+  ${sec('Enter the 6-digit code')}
+  <div class="otp"><span>4</span><span>8</span><span>2</span><span class="cur"></span><span></span><span></span></div>
+  <p class="muted">Resend code in 0:45</p>`,
+  foot: btn('Verify & continue','C1','p')});
+
+add({id:'C1', name:'My Orders', part:'cust', tabs:'cust', tab:'C1', bar:{t:'My Orders'}, body:`
+  ${seg(['Active (2)','Completed (12)'],0)}
+  ${ocard('WA-1129-0042','7 kg','Delivery · ₱335','Washing','Today 5:00 PM',unpaid,'C2')}
+  <div class="card">
+    <div class="row"><b>WA-1201-0005</b>${chip('Scheduled pickup')}</div>
+    <p class="muted">Pickup Dec 1 · 10:00 AM–12:00 NN · Home</p>
+    <p class="muted">Weight and total after the rider weighs your load.</p>
+  </div>
+  ${btn('Request pickup / delivery','C4','p')}
+  <p class="muted tc"><button class="lnk" data-go="C7">See services & prices</button></p>`});
+
+add({id:'C2', name:'Order Details & Tracking', part:'cust', tabs:'cust', tab:'C1', bar:{t:'WA-1129-0042', back:'C1', r:'<button class="lnk">Copy code</button>'}, body:`
+  <div class="row"><div class="h2">WA-1129-0042</div>${chip('Washing')}</div>
+  <div class="card soft"><p class="muted">Estimated completion</p><div class="big-etc">Today, 5:00 PM</div><p class="muted">Delivery slot 5:00–7:00 PM</p></div>
+  ${sec('Status timeline')}
+  ${TL_CUST}
+  ${sec('Drop-off photos')}
+  ${thumbs(3)}
+  ${sec('Weight & services')}
+  <div class="card soft">${row('Weight','7 kg · 38 pcs')}</div>
+  ${PRICE}
+  <div class="card">${row('Payment',unpaid+' &nbsp;<b>₱335</b> due')}${btn('Pay with GCash','C3','p')}</div>`});
+
+add({id:'C3', name:'Pay with GCash', part:'cust', tabs:'cust', tab:'C1', bar:{t:'Pay with GCash', back:'C2'}, body:`
+  <p class="muted">Order WA-1129-0042</p>
+  ${gcashBlock()}`,
+  foot: btn('Submit reference no.','C2','p')});
+
+add({id:'C4', name:'Request Pickup / Delivery', part:'cust', tabs:'cust', tab:'C1', bar:{t:'Request Pickup', back:'C1'}, body:`
+  ${seg(['Pickup','Delivery'],0)}
+  <label class="fld"><span>Address</span><select><option>Home · Blk 4 Lot 12, Mabini St.</option><option>Office · 2F Rizal Bldg., Poblacion</option><option>+ New address</option></select></label>
+  <div class="fld"><span>Date</span>${seg(['Today','Tomorrow','Pick a date'],1)}</div>
+  <div class="fld"><span>2-hour slot</span>
+    <div class="slots">${[['8–10 AM',0],['10–12 NN',0,1],['12–2 PM',1],['2–4 PM',0],['4–6 PM',1],['6–8 PM',0]].map(([t,full,on])=>`<button class="slot ${full?'full':''} ${on?'on':''}">${t}</button>`).join('')}</div>
+  </div>
+  ${area('Notes','','e.g. Call when outside')}
+  <div class="card soft">${row('Estimated delivery fee','₱50')}<p class="muted">Price is final after weighing.</p></div>`,
+  foot: btn('Submit request','C1','p')});
+
+add({id:'C5', name:'Notifications', part:'cust', tabs:'cust', tab:'C5', bar:{t:'Notifications'}, body:`
+  <div>
+    ${li(null,'<b>Order received</b>','WA-1129-0042 · 7 kg, ₱335, ETC today 5:00 PM · 9:13 AM','C2','<span class="dot"></span>')}
+    ${li(null,'Pickup booked','WA-1201-0005 · Dec 1, 10:00 AM–12:00 NN · Yesterday','C1','<span class="dot read"></span>')}
+    ${li(null,'Completed','WA-1122-0017 · Delivered with photo · Nov 22','C2','<span class="dot read"></span>')}
+    ${li(null,'Payment received','WA-1122-0017 · ₱260 via GCash · Nov 22','C2','<span class="dot read"></span>')}
+    ${li(null,'Your laundry is ready for pickup','WA-1122-0017 · Nov 22','C2','<span class="dot read"></span>')}
+  </div>
+  <p class="muted tc">You also get these by SMS at 0917 *** 4521.</p>`});
+
+add({id:'C6', name:'Profile', part:'cust', tabs:'cust', tab:'C6', bar:{t:'Profile'}, body:`
+  <div class="row" style="justify-content:flex-start;gap:12px"><span class="av" style="width:56px;height:56px">AR</span><div><div class="h2">Ana Reyes</div><p class="muted">0917 123 4521</p></div></div>
+  ${sec('Saved addresses')}
+  <div>
+    ${li('H','Home','Blk 4 Lot 12, Mabini St., Brgy. San Isidro','','<button class="lnk">Edit</button>')}
+    ${li('O','Office','2F Rizal Bldg., Poblacion','','<button class="lnk">Edit</button>')}
+  </div>
+  ${btn('+ Add address','','sm ghost')}
+  <div>
+    ${li('₱','Services & prices','','C7')}
+    ${li('↩','Log out','','E1')}
+  </div>`});
+
+add({id:'C7', name:'Services & Prices', part:'cust', tabs:'cust', tab:'C6', bar:{t:'Services & Prices', back:'C6'}, body:`
+  <p class="muted">Set by Linis Laundry Shop. Final price after weighing.</p>
+  <div>
+    ${li(null,'Wash-Dry-Fold','Min 5 kg · ready in 8 hrs','','<b>₱30/kg</b>')}
+    ${li(null,'Iron','Ready in 4 hrs','','<b>₱15/pc</b>')}
+    ${li(null,'Dry Clean','Ready in 48 hrs','','<b>₱180/pc</b>')}
+    ${li(null,'Express','Halves the waiting time','','<b>+₱100</b>')}
+    ${li(null,'Fabric conditioner','Add-on','','<b>₱20</b>')}
+    ${li(null,'Pickup & delivery','Within Brgy. San Isidro','','<b>₱50</b>')}
+  </div>`});
+
+/* ============ parts, tab bars, chrome ============ */
+const PARTS = [
+  {k:'shop', t:'Part 1 · Shop app (staff & admin)', d:'Android / iOS on a phone or counter tablet. E1 and E4 are the entry; S1–S17 sit behind the bottom tab bar Dashboard · Orders · New Order (+) · Deliveries · More. New Order (S3–S6) is a 4-step wizard.'},
+  {k:'sms', t:'SMS bridge', d:'Every status SMS ends with the tracking link. Tapping a link opens the tracking website (W1) with the code pre-filled. This is the start of Flow B.'},
+  {k:'web', t:'Part 2 · Customer tracking website (no download)', d:'Opens in any phone browser from the SMS link or typed in. No account and no tab bar. Asks for the last 4 digits of the mobile no. before showing photos or amounts.'},
+  {k:'cust', t:'Part 3 · Optional customer app', d:'For regulars who want order history and push alerts on top of SMS. E2 and E3 are the entry; C1–C7 sit behind the tab bar Orders · Track · Notifications · Profile.'},
+];
+const TABS = {
+  shop:[['S1','Dashboard','▦'],['S2','Orders','☰'],['S3','New Order','+',1],['S12','Deliveries','⇆'],['S13','More','⋯']],
+  cust:[['C1','Orders','☰'],['E2','Track','⌕'],['C5','Notifications','!'],['C6','Profile','◯']],
+};
+const tabbar = (k, on) => `<nav class="tb">${TABS[k].map(([id,l,ic,plus])=>`<a data-go="${id}" class="${id===on?'on':''} ${plus?'plus':''}"><i>${ic}</i>${l}</a>`).join('')}</nav>`;
+const statusbar = `<div class="sb"><span>9:41</span><span>▂▄▆ 4G ▭</span></div>`;
+const appbar = b => `<div class="ab"><span class="l">${b.back?`<button class="bk ${b.x?'x':''}" data-go="${b.back}">${b.x?'':'Back'}</button>`:''}</span><span class="t">${b.t}</span><span class="r">${b.r||''}</span></div>`;
+const browserbar = url => `<div class="bb"><div class="url"><span class="aa">AA</span><span class="dom">${lock} <em>https://</em>${url}</span><span class="aa">↻</span></div><div class="webtag">Website · mobile browser</div></div>`;
+const browsernav = `<div class="bnav"><span>‹</span><span>›</span><span>⇪</span><span>▢</span><span>⋯</span></div>`;
+const smshead = `<div class="smsh"><button class="bk2" aria-hidden="true">‹</button><span class="av">W</span><b>WashApp</b><small>Text message · SMS</small></div>`;
+const smscompose = `<div class="compose"><div>Text message</div></div>`;
+
+function renderScreen(s){
+  const ch = s.chrome || 'app';
+  return `<div class="scr" id="scr-${s.id}" data-id="${s.id}">
+    <div class="lbl"><b>${s.id}</b>${s.name}</div>
+    <div class="phone">
+      ${statusbar}
+      ${ch==='web'?browserbar(s.url):''}
+      ${ch==='sms'?smshead:''}
+      ${s.bar?appbar(s.bar):''}
+      <div class="ct ${ch==='sms'?'msgs':''}">${s.body}</div>
+      ${s.foot?`<div class="ft">${s.foot}</div>`:''}
+      ${s.tabs?tabbar(s.tabs,s.tab):''}
+      ${ch==='web'?browsernav:''}
+      ${ch==='sms'?smscompose:''}
+    </div>
+  </div>`;
+}
+$('#parts').innerHTML = PARTS.map(p=>`<section class="part" id="part-${p.k}">
+  <div class="part-head"><h2>${p.t}</h2><p>${p.d}</p></div>
+  <div class="grid">${S.filter(s=>s.part===p.k).map(renderScreen).join('')}</div>
+</section>`).join('');
+
+/* ============ cover: legend, flows, site map ============ */
+$('#chipLegend').innerHTML = ['Scheduled pickup','Received','Washing','Drying','Folding/Ironing','Ready for Pickup','Out for Delivery','Completed','Cancelled'].map(chip).join('');
+
+const FLOWS = {
+  A:{t:'Walk-in drop-off (staff)', steps:[
+    ['S2','Staff taps <b>New Order (+)</b> in the tab bar.'],
+    ['S3','Search the customer by mobile no. (add new if not found) → <b>Next</b>.'],
+    ['S4','Enter 7 kg and 38 pcs, take 1–3 photos, add notes → <b>Next</b>.'],
+    ['S5','Tick Wash-Dry-Fold and Iron 5 pcs, choose Delivery → <b>Next</b>.'],
+    ['S6','Check the auto-computed ₱335 and ETC 5:00 PM, choose Pay on claim → <b>Confirm order</b>.'],
+    ['S7','Tracking code shown; the SMS went out automatically → <b>See it on the customer\'s phone</b>.'],
+    ['SMS','The customer receives the text with the tracking link.']]},
+  B:{t:'Customer checks status', steps:[
+    ['SMS','Customer taps the tracking link in the first text.'],
+    ['W1','The website opens with the code pre-filled. Enter the last 4 digits → <b>Track</b>.'],
+    ['W2','Timeline, ETC, photos and amount due. No download, no account. Regulars tap <b>Get app</b>.'],
+    ['E3','Optional app: log in with mobile no. + OTP → <b>Verify & continue</b>.'],
+    ['C1','All orders in one list, plus push alerts → tap the order.'],
+    ['C2','Same JobOrder and StatusLog as the website, so both always match.']]},
+  C:{t:'Staff updates status', steps:[
+    ['S2','Filter <b>Washing</b> → open WA-1129-0042.'],
+    ['S8','Tap <b>Update status</b>.'],
+    ['S9','Pick <b>Ready for Pickup</b>, add remarks, keep SMS on → <b>Save status</b>.'],
+    ['S8','StatusLog saved with time and staff name. Tap <b>View</b> next to Last SMS.'],
+    ['SMS','Customer gets "READY for pickup" with the link (plus push for app users).']]},
+  D:{t:'Payment (cash or GCash)', steps:[
+    ['S11','Cash at claim: S11 shows the ₱335 balance → <b>Record payment</b>.'],
+    ['S10','Enter the cash amount → <b>Mark as Paid</b>.'],
+    ['W2','GCash instead: the customer taps <b>Pay with GCash</b> on the website.'],
+    ['W3','Customer pays the shop\'s number, enters the ref no. and screenshot → <b>Submit</b>.'],
+    ['S10','Staff checks the ref no. (or types it in) → <b>Mark as Paid</b>.'],
+    ['SMS','Customer gets the "Payment received" text.']]},
+  E:{t:'Claim or delivery', steps:[
+    ['S11','Claim at shop: scan or type the code, check name and ₱0 balance → <b>Mark Claimed</b> (Completed).'],
+    ['S12','Delivery: assign a rider → <b>Out for delivery</b> → rider takes a proof photo → <b>Delivered + photo</b> (Completed).']]},
+  F:{t:'Customer books a pickup (no app)', steps:[
+    ['W1','On the website, tap <b>Book a pickup</b>.'],
+    ['W4','Name, mobile no., address and a 2-hour slot → <b>Submit</b>. A tracking code appears (status Scheduled pickup).'],
+    ['S12','Staff <b>Accept</b> or reschedule the request and assign a rider; the customer gets a confirmation SMS.'],
+    ['S4','At the door the rider weighs the load and takes photos.'],
+    ['S5','Rider confirms the services.'],
+    ['S6','Total and ETC are computed → <b>Confirm order</b>.'],
+    ['S7','Status moves to Received; the customer gets an SMS with the total and ETC. From here it follows Flow C.']]},
+};
+$('#flowBtns').innerHTML = Object.keys(FLOWS).map(k=>`<button data-flow="${k}" title="${FLOWS[k].t}">${k}</button>`).join('');
+$('#flowList').innerHTML = Object.entries(FLOWS).map(([k,f])=>`<button data-flow="${k}"><b>${k}</b><span>${f.t}<small>${f.steps.map(s=>s[0]).join(' → ')}</small></span></button>`).join('');
+
+const LANES = [
+  {t:'Shop app · entry & daily work', c:'', n:['E1','E4','S1','S2','S8','S9','S10','S11','S12'], side:'l'},
+  {t:'Shop app · new order & admin', c:'', n:['S3','S4','S5','S6','S7',null,'S13','S14','S15','S16','S17'], side:'r'},
+  {t:'SMS', c:'sms', n:[null,null,null,null,'SMS'], side:'l'},
+  {t:'Tracking website · no download', c:'web', n:[null,null,null,null,'W1','W2','W3','W4'], side:'l'},
+  {t:'Customer app · optional', c:'cust', n:['E2','E3','C1','C2','C3','C4','C5','C6','C7'], side:'l'},
+];
+const NAME = Object.fromEntries(S.map(s=>[s.id, s.id==='SMS' ? 'Customer\'s Messages app' : s.name]));
+$('#map').insertAdjacentHTML('beforeend', LANES.map((L,i)=>`<div class="lane" data-lane="${i}"><h3>${L.t}</h3>${L.n.map(id=>id?`<div class="node ${L.c}" data-go="${id}"><b>${id}</b><span>${NAME[id]}</span></div>`:'<div class="sp"></div>').join('')}</div>`).join(''));
+
+const EDGES = [
+  ['E1','E4'],['E4','S1'],['S1','S2'],['S1','S3'],['S1','S12'],['S1','S13'],['S2','S8'],['S8','S9'],['S8','S10'],['S8','S11'],['S11','S10'],
+  ['S3','S4'],['S4','S5'],['S5','S6'],['S6','S7'],['S13','S14'],['S13','S15'],['S13','S16'],['S13','S17'],
+  ['S7','SMS','sms','auto SMS'],['S9','SMS','sms'],['SMS','W1','sms','tap link'],
+  ['W1','W2'],['W2','W3'],['W1','W4'],
+  ['W4','S12','data','pickup request','under'],['W2','E3','data','Get the app'],
+  ['E1','E2','nav','Track my laundry','over'],['E2','E3'],['E2','C2'],['E3','C1'],['C1','C2'],['C2','C3'],['C1','C4'],['C1','C5'],['C1','C6'],['C6','C7'],
+];
+function drawMap(){
+  const map = $('#map'), svg = $('#mapsvg');
+  const R = map.getBoundingClientRect();
+  const W = map.offsetWidth, H = map.offsetHeight;
+  svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const pos = id => { const n = map.querySelector(`.node[data-go="${id}"]`); const r = n.getBoundingClientRect(); const lane = +n.closest('.lane').dataset.lane;
+    return {l:r.left-R.left, r:r.right-R.left, t:r.top-R.top, b:r.bottom-R.top, cx:(r.left+r.right)/2-R.left, cy:(r.top+r.bottom)/2-R.top, lane}; };
+  let out = `<defs>${['nav','sms','data'].map(c=>`<marker id="ar-${c}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${c==='sms'?'#1f6feb':'#6e6e73'}"/></marker>`).join('')}</defs>`;
+  for (const [a,b,cls='nav',label,route] of EDGES){
+    const A = pos(a), B = pos(b); let p, m;
+    if (route==='over'){ const y = 4; p=[[A.cx,A.t],[A.cx,y],[B.cx,y],[B.cx,B.t]]; }
+    else if (route==='under'){ const y = H+6; p=[[A.cx,A.b],[A.cx,y],[B.cx,y],[B.cx,B.b]]; }
+    else if (A.lane===B.lane){
+      if (Math.abs(B.t-A.b) < 20){ p=[[A.cx,A.b],[A.cx,A.b+4],[B.cx,B.t-4],[B.cx,B.t]]; }
+      else { const side = LANES[A.lane].side, d = 16 + Math.abs(B.cy-A.cy)*0.06;
+        if (side==='l') p=[[A.l,A.cy],[A.l-d,A.cy],[B.l-d,B.cy],[B.l,B.cy]]; else p=[[A.r,A.cy],[A.r+d,A.cy],[B.r+d,B.cy],[B.r,B.cy]]; }
+    } else if (A.lane < B.lane){ const dx=(B.l-A.r)/2; p=[[A.r,A.cy],[A.r+dx,A.cy],[B.l-dx,B.cy],[B.l,B.cy]]; }
+    else { const dx=(A.l-B.r)/2; p=[[A.l,A.cy],[A.l-dx,A.cy],[B.r+dx,B.cy],[B.r,B.cy]]; }
+    out += `<path class="${cls}" d="M${p[0]} C${p[1]} ${p[2]} ${p[3]}" marker-end="url(#ar-${cls})"/>`;
+    if (label){ const mx=(p[0][0]+3*p[1][0]+3*p[2][0]+p[3][0])/8, my=(p[0][1]+3*p[1][1]+3*p[2][1]+p[3][1])/8;
+      out += `<text class="${cls}" x="${mx}" y="${my-5}" text-anchor="middle">${label}</text>`; }
+  }
+  svg.innerHTML = out;
+}
+
+/* ============ navigation ============ */
+let mode = 'board', cur = 'S1', hist = [], flow = null, fi = 0;
+$('#jump').innerHTML = PARTS.map(p=>`<optgroup label="${p.t}">${S.filter(s=>s.part===p.k).map(s=>`<option value="${s.id}">${s.id} · ${s.name}</option>`).join('')}</optgroup>`).join('');
+
+function setPrefill(on){
+  $('#w1code').value = on ? 'WA-1129-0042' : '';
+  $('#w1ban').hidden = !on;
+}
+function fit(){
+  $('#flowbar').style.top = $('#top').offsetHeight + 'px';
+  const avail = innerHeight - $('#top').offsetHeight - $('#flowbar').offsetHeight - 70;
+  const z = Math.min(1, avail/890, (innerWidth-24)/400);
+  document.documentElement.style.setProperty('--pz', Math.max(.45, z).toFixed(3));
+}
+function show(id, push){
+  if (push && cur && cur!==id) hist.push(cur);
+  $$('.scr.cur').forEach(e=>e.classList.remove('cur'));
+  const el = $('#scr-'+id); el.classList.add('cur'); cur = id;
+  el.querySelector('.ct').scrollTop = 0;
+  scrollTo(0,0); renderFlowbar(); fit();
+}
+function go(id, src, keep){
+  if (!$('#scr-'+id)) return;
+  if (id==='W1') setPrefill(!!(src && src.hasAttribute && src.hasAttribute('data-prefill')));
+  if (flow && !keep){ const st = FLOWS[flow].steps; let j = st.findIndex((s,i)=>i>fi && s[0]===id); if (j<0) j = st.findIndex(s=>s[0]===id); if (j>=0) fi = j; }
+  if (mode==='proto') show(id, true);
+  else {
+    cur = id; const el = $('#scr-'+id);
+    el.scrollIntoView({behavior:'smooth', block:'center'});
+    el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+    setTimeout(()=>el.classList.remove('flash'), 1800);
+  }
+}
+function setMode(m){
+  mode = m; document.body.classList.toggle('proto', m==='proto');
+  $$('#modeSeg button').forEach(b=>b.classList.toggle('on', b.dataset.mode===m));
+  $('#flowbar').hidden = m!=='proto';
+  if (m==='proto') show(cur||'S1', false);
+  else { flow = null; renderFlowbar(); $$('.scr.cur').forEach(e=>e.classList.remove('cur')); requestAnimationFrame(()=>{ drawMap(); $('#scr-'+cur).scrollIntoView({block:'center'}); }); }
+}
+function startFlow(k){
+  flow = k; fi = 0; hist = [];
+  const first = FLOWS[k].steps[0][0];
+  if (first==='W1') setPrefill(false);
+  setMode('proto'); show(first, false);
+}
+function stepTo(i){
+  const st = FLOWS[flow].steps; if (i<0 || i>=st.length) return;
+  fi = i; const id = st[i][0];
+  if (id==='W1') setPrefill(flow==='B');
+  show(id, true);
+}
+function renderFlowbar(){
+  $$('#flowBtns button').forEach(b=>b.classList.toggle('on', b.dataset.flow===flow));
+  $('#jump').value = cur;
+  $('#backBtn').disabled = !hist.length;
+  if (!flow){ $('#flowTitle').innerHTML = '<span class="muted">Pick a flow (A–F) or jump to any screen. Buttons and tabs inside the phone are live.</span>'; $('#flowSteps').innerHTML=''; $('#flowNav').hidden = true; $('#fhint').innerHTML=''; return; }
+  const f = FLOWS[flow];
+  $('#flowTitle').innerHTML = `<b>Flow ${flow}</b> · ${f.t}`;
+  $('#flowSteps').innerHTML = f.steps.map((s,i)=>`<button class="stp ${i<fi?'done':''} ${i===fi?'on':''}" data-step="${i}">${i+1} · ${s[0]}</button>`).join('');
+  $('#flowNav').hidden = false;
+  $('#prevStep').disabled = fi===0; $('#nextStep').disabled = fi===f.steps.length-1;
+  $('#fhint').innerHTML = f.steps[fi][0]===cur ? `Step ${fi+1} of ${f.steps.length}: ${f.steps[fi][1]}` : `<span class="muted">Off the flow path. Tap a step to return.</span>`;
+}
+
+/* S9: SMS preview follows the chosen status and the shop's SMS event settings */
+const S9MSG = {
+  'Drying':['WashApp: WA-1129-0042 is now DRYING. ETC today 5:00 PM. Track: ',0],
+  'Folding/Ironing':['WashApp: WA-1129-0042 is being FOLDED & IRONED. ETC today 5:00 PM. Track: ',0],
+  'Ready for Pickup':['WashApp: WA-1129-0042 is READY for pickup. Due: P335. Track: ',1],
+  'Out for Delivery':['WashApp: WA-1129-0042 is OUT FOR DELIVERY (5-7 PM). Due: P335. Track: ',1],
+};
+function updS9(fromRadio){
+  const v = (document.querySelector('input[name="ns"]:checked')||{}).value || 'Ready for Pickup';
+  const [msg, on] = S9MSG[v];
+  if (fromRadio) $('#s9sms').checked = !!on;
+  $('#s9note').textContent = on ? `"${v}" sends an SMS by default (Shop Settings).` : `"${v}" is off by default to save SMS credits. Tick the box to send one anyway.`;
+  const link = 'washapp.ph/t/0042';
+  $('#s9prev').innerHTML = msg + `<a>${link}</a>`;
+  $('#s9prev').style.opacity = $('#s9sms').checked ? 1 : .4;
+  $('#s9cnt').textContent = (msg+link).length + '/160';
+}
+
+/* ============ events ============ */
+document.addEventListener('click', e=>{
+  const t = e.target;
+  const q = t.closest('[data-q]');
+  if (q){ e.preventDefault(); const s = q.parentElement.querySelector('span'); s.textContent = Math.max(0, +s.textContent + +q.dataset.q); return; }
+  const pick = t.closest('.seg>button, .slot:not(.full), .fchip');
+  if (pick && !pick.dataset.mode){ [...pick.parentElement.children].forEach(c=>c.classList.toggle('on', c===pick)); }
+  const s = t.closest('.sw'); if (s){ e.preventDefault(); s.classList.toggle('on'); }
+  const sh = t.closest('[data-show]'); if (sh){ const el = document.getElementById(sh.dataset.show); el.hidden = false; el.closest('.ct').scrollTop = 0; }
+  const md = t.closest('[data-mode]'); if (md){ setMode(md.dataset.mode); return; }
+  const fl = t.closest('[data-flow]'); if (fl){ startFlow(fl.dataset.flow); return; }
+  const st = t.closest('[data-step]'); if (st){ stepTo(+st.dataset.step); return; }
+  const g = t.closest('[data-go]'); if (g){ e.preventDefault(); go(g.dataset.go, g); }
+});
+document.addEventListener('change', e=>{
+  if (e.target.name==='ns') updS9(true);
+  if (e.target.id==='s9sms') updS9(false);
+});
+$('#jump').addEventListener('change', e=>go(e.target.value, null));
+$('#backBtn').addEventListener('click', ()=>{ if (hist.length){ const id = hist.pop(); show(id, false); } });
+$('#prevStep').addEventListener('click', ()=>stepTo(fi-1));
+$('#nextStep').addEventListener('click', ()=>stepTo(fi+1));
+$('#zoom').addEventListener('input', e=>document.documentElement.style.setProperty('--z', e.target.value/100));
+document.addEventListener('keydown', e=>{
+  if (mode!=='proto' || !flow || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+  if (e.key==='ArrowRight') stepTo(fi+1);
+  if (e.key==='ArrowLeft') stepTo(fi-1);
+});
+addEventListener('resize', ()=>{ if (mode==='board') drawMap(); else fit(); });
+
+setPrefill(true); updS9(true); drawMap(); renderFlowbar();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawMap);
+})();
+</script>
+</body>
+</html>
