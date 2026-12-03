@@ -1,0 +1,128 @@
+/* WashApp design tokens. Generated from tokens.py; edit there, not here. */
+
+/* @font-face rules: load DM Sans 400/500/600/700/800 (fonts/ folder or Google Fonts). */
+:root {
+  /* Palette */
+  --cyan-50: #E7F7FC;
+  --cyan-100: #D3EFF8;
+  --cyan-400: #3CC0DE;
+  --cyan-500: #0EADD2;
+  --cyan-600: #0A86A3;
+  --cyan-700: #097A94;
+  --navy-100: #A9CFDD;
+  --navy-700: #0B4A6B;
+  --navy-900: #033954;
+  --navy-950: #022A3F;
+  --neutral-0: #FFFFFF;
+  --neutral-25: #F3FAFD;
+  --neutral-100: #E9EBEC;
+  --neutral-200: #DCE6EA;
+  --neutral-400: #8AA0AC;
+  --neutral-500: #778A94;
+  --neutral-600: #556D7C;
+  --logo-on-dark: #E3F4FA;
+  /* Semantic (proposed) */
+  --success-50: #E3F5EC;
+  --success-600: #1B7A4C;
+  --warning-50: #FFF1D6;
+  --warning-600: #8A5300;
+  --error-50: #FDECEA;
+  --error-600: #B42318;
+  --info-50: var(--cyan-50);
+  --info-600: var(--cyan-700);
+  /* Roles */
+  --color-primary: var(--cyan-500);
+  --color-secondary: var(--navy-900);
+  --color-accent: var(--cyan-50);
+  --surface-background: var(--neutral-25);
+  --surface-default: var(--neutral-0);
+  --surface-raised: var(--neutral-0);
+  --surface-sunken: var(--neutral-100);
+  --surface-tint: var(--cyan-50);
+  --surface-brand: var(--cyan-500);
+  --surface-inverse: var(--navy-900);
+  --surface-brand-subtle: rgba(255,255,255,0.35);
+  --surface-overlay: rgba(3,57,84,0.48);
+  --border-subtle: var(--neutral-200);
+  --border-strong: var(--neutral-500);
+  --text-primary: var(--navy-900);
+  --text-secondary: var(--neutral-600);
+  --text-disabled: var(--neutral-400);
+  --text-inverse: var(--neutral-0);
+  --text-inverse-secondary: var(--navy-100);
+  --text-link: var(--cyan-700);
+  --text-on-brand: var(--navy-900);
+  --icon-subtle: var(--neutral-500);
+  --focus-ring: var(--navy-900);
+  --focus-ring-inverse: var(--cyan-500);
+  /* Typography */
+  --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display-lg-size: 36px; --display-lg-line: 40px; --display-lg-weight: 800; --display-lg-tracking: -0.01em;
+  --display-md-size: 30px; --display-md-line: 33px; --display-md-weight: 800; --display-md-tracking: -0.02em;
+  --heading-xl-size: 28px; --heading-xl-line: 32px; --heading-xl-weight: 800; --heading-xl-tracking: -0.015em;
+  --heading-lg-size: 22px; --heading-lg-line: 28px; --heading-lg-weight: 800; --heading-lg-tracking: -0.01em;
+  --heading-md-size: 17px; --heading-md-line: 22px; --heading-md-weight: 700; --heading-md-tracking: 0;
+  --body-lg-size: 16px; --body-lg-line: 20px; --body-lg-weight: 700; --body-lg-tracking: 0;
+  --body-md-size: 15px; --body-md-line: 21px; --body-md-weight: 400; --body-md-tracking: 0;
+  --button-sm-size: 14px; --button-sm-line: 18px; --button-sm-weight: 700; --button-sm-tracking: 0;
+  --body-sm-size: 13px; --body-sm-line: 18px; --body-sm-weight: 400; --body-sm-tracking: 0;
+  --label-md-size: 12px; --label-md-line: 16px; --label-md-weight: 700; --label-md-tracking: 0;
+  --label-sm-size: 11px; --label-sm-line: 14px; --label-sm-weight: 700; --label-sm-tracking: 0;
+  --overline-size: 12px; --overline-line: 16px; --overline-weight: 700; --overline-tracking: 0.08em;
+  /* Spacing */
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --layout-screen-margin: 20px;
+  --layout-card-padding: 16px;
+  --layout-card-padding-lg: 20px;
+  --layout-section-gap: 24px;
+  --layout-stack-gap: 12px;
+  --layout-grid-gap: 10px;
+  /* Size */
+  --size-control-lg: 56px;
+  --size-control-md: 44px;
+  --size-go-circle: 36px;
+  --size-fab: 58px;
+  --size-step: 46px;
+  --size-icon: 20px;
+  /* Radius */
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+  --radius-2xl: 26px;
+  --radius-pill: 999px;
+  /* Elevation */
+  --elevation-1: 0 10px 24px -14px rgba(3,57,84,0.35);
+  --elevation-2: 0 16px 32px -18px rgba(3,57,84,0.45);
+  --elevation-3: 0 20px 40px -20px rgba(3,57,84,0.55);
+  --elevation-fab: 0 10px 20px -6px rgba(14,173,210,0.7);
+  --halo-current: 0 0 0 6px #E7F7FC;
+  --focus-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #033954;
+  /* Opacity */
+  --opacity-watermark-brand: 0.13;
+  --opacity-watermark-inverse: 0.05;
+  --opacity-step-upcoming: 0.65;
+}
+
+/* Type classes */
+.text-display-lg { font-family: var(--font-sans); font-size: var(--display-lg-size); line-height: var(--display-lg-line); font-weight: var(--display-lg-weight); letter-spacing: var(--display-lg-tracking); }
+.text-display-md { font-family: var(--font-sans); font-size: var(--display-md-size); line-height: var(--display-md-line); font-weight: var(--display-md-weight); letter-spacing: var(--display-md-tracking); }
+.text-heading-xl { font-family: var(--font-sans); font-size: var(--heading-xl-size); line-height: var(--heading-xl-line); font-weight: var(--heading-xl-weight); letter-spacing: var(--heading-xl-tracking); }
+.text-heading-lg { font-family: var(--font-sans); font-size: var(--heading-lg-size); line-height: var(--heading-lg-line); font-weight: var(--heading-lg-weight); letter-spacing: var(--heading-lg-tracking); }
+.text-heading-md { font-family: var(--font-sans); font-size: var(--heading-md-size); line-height: var(--heading-md-line); font-weight: var(--heading-md-weight); letter-spacing: var(--heading-md-tracking); }
+.text-body-lg { font-family: var(--font-sans); font-size: var(--body-lg-size); line-height: var(--body-lg-line); font-weight: var(--body-lg-weight); letter-spacing: var(--body-lg-tracking); }
+.text-body-md { font-family: var(--font-sans); font-size: var(--body-md-size); line-height: var(--body-md-line); font-weight: var(--body-md-weight); letter-spacing: var(--body-md-tracking); }
+.text-button-sm { font-family: var(--font-sans); font-size: var(--button-sm-size); line-height: var(--button-sm-line); font-weight: var(--button-sm-weight); letter-spacing: var(--button-sm-tracking); }
+.text-body-sm { font-family: var(--font-sans); font-size: var(--body-sm-size); line-height: var(--body-sm-line); font-weight: var(--body-sm-weight); letter-spacing: var(--body-sm-tracking); }
+.text-label-md { font-family: var(--font-sans); font-size: var(--label-md-size); line-height: var(--label-md-line); font-weight: var(--label-md-weight); letter-spacing: var(--label-md-tracking); }
+.text-label-sm { font-family: var(--font-sans); font-size: var(--label-sm-size); line-height: var(--label-sm-line); font-weight: var(--label-sm-weight); letter-spacing: var(--label-sm-tracking); }
+.text-overline { font-family: var(--font-sans); font-size: var(--overline-size); line-height: var(--overline-line); font-weight: var(--overline-weight); letter-spacing: var(--overline-tracking); text-transform: uppercase; }
