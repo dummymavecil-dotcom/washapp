@@ -5,7 +5,7 @@ Built from the five branded screens (C1 My Orders, W2 Order status, S1 Dashboard
 Files in this folder:
 - `tokens.css`: every token as a CSS custom property, plus `.text-*` type classes
 - `tokens.json`: the same tokens as flat, resolved JSON for code
-- `components.css`: `.wa-btn`, `.wa-fab`, `.wa-icon-btn`, `.wa-link`, `.wa-chip`, `.wa-filter` and `.wa-card`, built only from token variables
+- `components.css`: `.wa-btn`, `.wa-fab`, `.wa-icon-btn`, `.wa-link`, `.wa-chip`, `.wa-filter`, `.wa-card` and the motion classes (`.wa-enter`, `.wa-screen-enter`, `.wa-sheet-enter`, `.wa-pop`, `.wa-progress`, `.wa-skeleton`), built only from token variables
 
 Values marked **corrected** replace a color from the screens that failed WCAG AA. Values marked **proposed** were not in the screens.
 
@@ -208,6 +208,51 @@ Pair 6 (navy on cyan, 4.62:1) passes but has almost no margin. Keep text on cyan
 | `opacity-watermark-brand` | `0.13` | White logo watermark on surface-brand. |
 | `opacity-watermark-inverse` | `0.05` | White logo watermark on surface-inverse. |
 | `opacity-step-upcoming` | `0.65` | Upcoming tracker circles only. Never on text. |
+
+## Motion
+
+Motion tokens and recipes: quick, soft and calm. Presses answer in 90ms, things arrive with a long gentle landing, things leave faster than they came, and only small wins get a bounce. All motion is **proposed**, because the screens are static.
+
+### Tokens
+
+| Token | Value | Use |
+|---|---|---|
+| `duration-instant` | 90ms | Press down: background swap and press scale |
+| `duration-fast` | 150ms | Filter select, focus ring, icon swap, small exits |
+| `duration-base` | 240ms | Chip status change, card state, toasts, press release |
+| `duration-slow` | 360ms | Wizard screen push, bottom sheet in, new current step |
+| `duration-slower` | 560ms | Tracker progress fill, the Order created check |
+| `ease-standard` | `cubic-bezier(0.2, 0, 0, 1)` | Default for on-screen change |
+| `ease-enter` | `cubic-bezier(0.05, 0.7, 0.1, 1)` | Arrivals: fast start, long soft landing |
+| `ease-exit` | `cubic-bezier(0.3, 0, 0.8, 0.15)` | Departures: eases out of the way |
+| `ease-overshoot` | `cubic-bezier(0.34, 1.36, 0.64, 1)` | Small celebrations only |
+| `motion-distance-sm` / `-md` | 8px / 24px | Fade-up travel / screen slide travel |
+| `motion-scale-press` | 0.97 | Pressed buttons, FAB, interactive cards |
+| `motion-stagger` | 40ms | Between list items, at most 6 items |
+
+These tokens are in `tokens.css` and `tokens.json`. They are also repeated at the top of `components.css`, so the component styles work on their own.
+
+### Recipes in the app
+
+| Moment | Screens | Recipe | Class |
+|---|---|---|---|
+| Press any button or card | all | Scale to 0.97 and swap fill in `duration-instant`, settle back in `duration-base` with `ease-overshoot` | built into `.wa-btn`, `.wa-fab`, `.wa-card--interactive` |
+| Arrow circle nudge | S6, S7, C1 | Moves 3px right on hover or focus, `duration-base` | built into `.wa-btn__go` |
+| Wizard next / back | S3–S6 | New step slides 24px from the side and fades in, `duration-slow` `ease-enter`; old step fades out in `duration-fast` `ease-exit` | `.wa-screen-enter`, `--back`, `.wa-screen-exit` |
+| Order status changes | C1, W2, S1 | Chip colors crossfade in `duration-base` | built into `.wa-chip` |
+| Tracker advances | C1, W2 | Line fills over `duration-slower`, then the new current step's halo pops in `duration-slow` `ease-overshoot` | `.wa-progress` (`--progress: 0..1`), `.wa-step--current` |
+| Order created | S7 | Check pops from 0.6 scale (`duration-slower`, overshoot), then the code card, SMS card and buttons fade up with a 40ms stagger | `.wa-pop`, `.wa-enter` with `--i` |
+| Lists load | S1, C1 | Rows fade up 8px with a 40ms stagger; only the first 6 animate | `.wa-enter` with `--i: 0..5` |
+| Bottom sheet | Payment, filters | Slides up in `duration-slow` `ease-enter`, leaves in `duration-base` `ease-exit` | `.wa-sheet-enter`, `.wa-sheet-exit` |
+| Loading | W2, C1 | Skeleton shimmer, 1.4s linear loop | `.wa-skeleton` |
+
+### Rules
+
+- Animate only `transform`, `opacity` and colors. Never animate height, width or top, which make lists jump on low-end Android phones.
+- Exits are one duration step shorter than entrances.
+- Use `ease-overshoot` only for success moments (FAB, check, new current step), never for screens or sheets.
+- Nothing runs over 560ms except the loading shimmer.
+- Under `prefers-reduced-motion: reduce`, travel, scale, bounce and loops are turned off; opacity fades stay at `duration-fast`, so changes are never abrupt.
 
 ## 8. Components
 
@@ -457,3 +502,6 @@ DM Sans everywhere, from the `fonts/` folder. Use ExtraBold (800) for display an
 - Pressed: navy goes to `navy-950`, cyan to `cyan-400`, white and outline controls to `neutral-100`. Focus: a 2px solid `focus-ring` outline with a 2px offset, or `focus-ring-inverse` on navy. Disabled: `surface-sunken` fill with `text-disabled`. These states are proposed. The screens show only the default state.
 - Order status has one fixed look everywhere: see Chip. The current step in a timeline or tracker is cyan with `halo-current`, done steps are navy, and upcoming steps are muted.
 
+### Motion
+
+Motion is quick, soft and calm, like a well-run counter: presses answer in `duration-instant` (90ms) with a 0.97 scale, arrivals use `ease-enter` with a long gentle landing, and exits are one step faster with `ease-exit`. Bounce (`ease-overshoot`) is saved for success moments: the FAB release, the Order created check, a tracker step turning current. Only transform, opacity and color animate, nothing runs past 560ms, and reduced-motion users get opacity fades only. Tokens and recipes are on the Motion card. All motion is proposed, because the screens are static.
